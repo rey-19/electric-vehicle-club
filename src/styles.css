@@ -79,7 +79,7 @@
   --color-signin-outline: var(--signin-outline);
   --color-signin-action-foreground: var(--signin-action-foreground);
   --shadow-signin-panel: var(--signin-shadow);
-  --animate-car-glide: car-glide 24s ease-in-out infinite alternate;
+  --animate-car-glide: car-glide 8s ease-in-out infinite alternate;
 }
 
 :root {
@@ -166,11 +166,16 @@
 
 @keyframes car-glide {
   from {
-    transform: translateX(-1.25%) scale(1.02);
+    transform: translateX(-2.5%) scale(1.02);
   }
   to {
-    transform: translateX(1.25%) scale(1.02);
+    transform: translateX(2.5%) scale(1.02);
   }
+}
+
+.car-scene {
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 70% 72%, black 45%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 55% at 70% 72%, black 45%, transparent 75%);
 }
 
 @layer base {

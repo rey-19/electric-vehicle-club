@@ -1,5 +1,6 @@
 # ELEKTRA Credits
 
+- [x] Refresh the member dashboard, rankings, admin award screen, and sign-in page; remove “build” from the club name.
 - [x] Replace the starter page with public sign-in and one protected `/app` workspace.
 - [x] Restyle sign-in with a lilac EV scene, subtle car motion, and high-contrast controls.
 - [ ] Connect account recovery and member profiles to the existing member records.

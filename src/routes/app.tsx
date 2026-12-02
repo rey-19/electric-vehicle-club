@@ -1,17 +1,18 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Home, Trophy, ShieldCheck, LogOut } from "lucide-react";
+import { Home, Trophy, ShieldCheck, LogOut, Zap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/use-session";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: "Member workspace — ELEKTRA Credits" },
-      { name: "description", content: "Your private workspace for ELEKTRA club credits and projects." },
-      { property: "og:title", content: "Member workspace — ELEKTRA Credits" },
-      { property: "og:description", content: "Your private workspace for the ELEKTRA electric vehicle club." },
+      { title: "Member workspace — Electric Vehicle Club" },
+      { name: "description", content: "Your private Electric Vehicle Club member workspace." },
+      { property: "og:title", content: "Member workspace — Electric Vehicle Club" },
+      { property: "og:description", content: "Your private workspace for the Electric Vehicle Club." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -26,27 +27,37 @@ function AppShell() {
   useEffect(() => {
     if (ready && !session) navigate({ to: "/" });
   }, [ready, session, navigate]);
+  const userId = session?.user.id;
   const isAdmin = useQuery({
-    queryKey: ["is-admin", session?.user.id],
-    enabled: !!session,
+    queryKey: ["is-admin", userId],
+    enabled: Boolean(userId),
     queryFn: async () => {
-      const { data } = await supabase.rpc("has_permission", { _user_id: session!.user.id, _resource: "credits", _action: "edit" });
+      if (!userId) return false;
+      const { data } = await supabase.rpc("has_permission", { _user_id: userId, _resource: "credits", _action: "edit" });
       return !!data;
     },
   });
   if (!session) return <div className="p-8 text-center text-muted-foreground">Loading…</div>;
-  const tab = "flex flex-1 flex-col items-center gap-1 py-2 text-xs text-muted-foreground";
+  const tab = "flex min-h-16 flex-1 flex-col items-center justify-center gap-1 py-2 text-xs text-muted-foreground transition-colors";
   return (
-    <div className="mx-auto min-h-screen max-w-lg pb-24">
-      <header className="flex items-center justify-between px-5 pt-6">
-        <span className="text-xl font-black tracking-tight">⚡ ELEKTRA</span>
-        <button aria-label="Sign out" onClick={() => supabase.auth.signOut()} className="text-muted-foreground">
+    <div className="mx-auto min-h-svh max-w-3xl pb-24">
+      <header className="flex items-center justify-between gap-4 px-5 pt-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <Zap className="size-5" />
+          </div>
+          <div className="min-w-0">
+            <p className="font-black leading-tight">ELEKTRA</p>
+            <p className="truncate text-xs text-muted-foreground">Electric Vehicle Club</p>
+          </div>
+        </div>
+        <Button aria-label="Sign out" title="Sign out" variant="ghost" size="icon" onClick={() => void supabase.auth.signOut()}>
           <LogOut className="size-5" />
-        </button>
+        </Button>
       </header>
       <Outlet />
-      <nav className="fixed inset-x-0 bottom-0 border-t bg-card">
-        <div className="mx-auto flex max-w-lg">
+      <nav aria-label="Club navigation" className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-3xl">
           <Link to="/app" activeOptions={{ exact: true }} className={tab} activeProps={{ className: "text-primary" }}>
             <Home className="size-5" />Home
           </Link>

@@ -11,10 +11,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sign in — ELEKTRA Credits" },
-      { name: "description", content: "Sign in to track your Skill Credits at the ELEKTRA EV club." },
-      { property: "og:title", content: "ELEKTRA Credits" },
-      { property: "og:description", content: "Skill Credits for the ELEKTRA electric vehicle club." },
+      { title: "Sign in — Electric Vehicle Club" },
+      { name: "description", content: "Member sign-in for the Electric Vehicle Club." },
+      { property: "og:title", content: "Electric Vehicle Club" },
+      { property: "og:description", content: "Member access and Skill Credits for the Electric Vehicle Club." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -68,7 +68,7 @@ function SignIn() {
         <img
           src={evScene}
           alt=""
-          className="car-scene absolute inset-0 size-full object-contain object-bottom motion-safe:animate-car-glide"
+          className="car-scene absolute bottom-0 right-0 h-[38svh] w-[82%] object-contain object-right-bottom opacity-50 motion-safe:animate-car-glide sm:h-[48svh] md:h-[76svh] md:w-[62%] md:opacity-100"
         />
       </div>
       <div className="relative z-10 mx-auto grid min-h-svh max-w-[1440px] grid-cols-1 items-start gap-8 px-5 py-8 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(360px,410px)] md:items-center md:gap-10 md:px-10 lg:gap-16 lg:px-16">
@@ -80,13 +80,13 @@ function SignIn() {
             <span className="text-xl font-black">ELEKTRA</span>
           </div>
           <p className="mt-12 text-sm font-semibold uppercase text-signin-ink/75">
-            Electric vehicle build club
+            Electric Vehicle Club
           </p>
-          <h1 className="mt-4 max-w-lg text-5xl font-black leading-[0.98] lg:text-6xl">
-            Built together. Driven forward.
+          <h1 className="mt-4 max-w-md text-5xl font-black leading-[1.02]">
+            Electric motion. Made together.
           </h1>
           <p className="mt-5 max-w-md text-lg leading-7 text-signin-ink/80">
-            Design, build, and bring an electric vehicle to life—one skill at a time.
+            Design, engineer, and bring an electric vehicle to life—one skill at a time.
           </p>
         </section>
 
@@ -101,12 +101,12 @@ function SignIn() {
               </div>
               <div>
                 <p className="font-black">ELEKTRA</p>
-                <p className="text-sm text-signin-muted">EV build club · Skill Credits</p>
+                <p className="text-sm text-signin-muted">Electric Vehicle Club · Skill Credits</p>
               </div>
             </div>
             <div>
               <p className="text-sm font-semibold text-signin-muted">
-                {mode === "in" ? "MEMBER ACCESS" : "JOIN THE BUILD"}
+                {mode === "in" ? "MEMBER ACCESS" : "JOIN THE CLUB"}
               </p>
               <h2 className="mt-2 text-2xl font-bold">
                 {mode === "in" ? "Welcome back" : "Create your account"}
@@ -190,7 +190,7 @@ function SignIn() {
             </div>
           </form>
           <p className="mt-4 text-center text-xs text-signin-ink/75 md:hidden">
-            Design · Build · Drive
+            Design · Engineer · Drive
           </p>
         </section>
       </div>
