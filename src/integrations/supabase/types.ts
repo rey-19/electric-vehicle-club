@@ -110,6 +110,45 @@ export type Database = {
         }
         Relationships: []
       }
+      credit_ledger: {
+        Row: {
+          amount: number
+          awarded_by: string | null
+          created_at: string
+          id: string
+          kind: string
+          member_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          awarded_by?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          member_id: string
+          reason: string
+        }
+        Update: {
+          amount?: number
+          awarded_by?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          member_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_ledger_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       member_private_data: {
         Row: {
           created_at: string

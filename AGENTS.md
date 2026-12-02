@@ -32,3 +32,5 @@ use the editor.
 ## Elektra application structure
 
 Keep sign-in and recovery public, and place all signed-in member/admin views inside one protected `/app` shell so the shared mobile tabs stay cohesive and database policies remain the security boundary.
+- Credits live in an append-only `credit_ledger`; balances are sums, corrections are new rows (keeps history auditable). The 50 SC cap is enforced by a DB check and `src/lib/credits.ts`.
+- The first account to sign up becomes Admin via the auth.users trigger (no service key available to seed accounts).
