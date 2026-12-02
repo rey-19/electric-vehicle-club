@@ -1,6 +1,7 @@
 # ELEKTRA Credits
 
-- [ ] Replace the starter page with public sign-in and one protected `/app` workspace.
+- [x] Replace the starter page with public sign-in and one protected `/app` workspace.
+- [x] Restyle sign-in with a lilac EV scene, subtle car motion, and high-contrast controls.
 - [ ] Connect account recovery and member profiles to the existing member records.
 - [ ] Add the immutable Skill Credits ledger, capped awards, corrections, disputes, and secure balances.
 - [ ] Finish member/admin views for tasks, projects, roster, rankings, achievements, announcements, notifications, and exports.

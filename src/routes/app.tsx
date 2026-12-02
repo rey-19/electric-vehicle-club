@@ -6,7 +6,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/use-session";
 
 export const Route = createFileRoute("/app")({
-  head: () => ({ meta: [{ title: "ELEKTRA Credits" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [
+      { title: "Member workspace — ELEKTRA Credits" },
+      { name: "description", content: "Your private workspace for ELEKTRA club credits and projects." },
+      { property: "og:title", content: "Member workspace — ELEKTRA Credits" },
+      { property: "og:description", content: "Your private workspace for the ELEKTRA electric vehicle club." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: AppShell,
 });
 

@@ -70,6 +70,16 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-signin-lilac: var(--signin-lilac);
+  --color-signin-ink: var(--signin-ink);
+  --color-signin-panel: var(--signin-panel);
+  --color-signin-panel-foreground: var(--signin-panel-foreground);
+  --color-signin-muted: var(--signin-muted);
+  --color-signin-input: var(--signin-input);
+  --color-signin-outline: var(--signin-outline);
+  --color-signin-action-foreground: var(--signin-action-foreground);
+  --shadow-signin-panel: var(--signin-shadow);
+  --animate-car-glide: car-glide 24s ease-in-out infinite alternate;
 }
 
 :root {
@@ -106,6 +116,16 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  --signin-lilac: oklch(0.82 0.065 302);
+  --signin-ink: oklch(0.22 0.055 292);
+  --signin-panel: oklch(0.985 0.008 300);
+  --signin-panel-foreground: oklch(0.22 0.055 292);
+  --signin-muted: oklch(0.48 0.03 292);
+  --signin-input: oklch(0.96 0.018 300);
+  --signin-outline: oklch(0.84 0.03 300);
+  --signin-action-foreground: oklch(0.985 0.008 300);
+  --signin-shadow: 0 24px 80px oklch(0.22 0.055 292 / 24%);
 }
 
 .dark {
@@ -142,6 +162,15 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@keyframes car-glide {
+  from {
+    transform: translateX(-1.25%) scale(1.02);
+  }
+  to {
+    transform: translateX(1.25%) scale(1.02);
+  }
 }
 
 @layer base {
