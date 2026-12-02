@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Elektra application structure
+
+Keep sign-in and recovery public, and place all signed-in member/admin views inside one protected `/app` shell so the shared mobile tabs stay cohesive and database policies remain the security boundary.
